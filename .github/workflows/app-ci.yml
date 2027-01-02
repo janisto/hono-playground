@@ -27,7 +27,7 @@ jobs:
         uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 
       - name: Check workflow security
-        uses: zizmorcore/zizmor-action@v0.8.1
+        uses: zizmorcore/zizmor-action@v0.10.0
         env:
           ZIZMOR_OFFLINE: "true"
         with:
@@ -72,7 +72,7 @@ jobs:
           run_install: false
 
       - name: Use pinned Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
           cache: pnpm
