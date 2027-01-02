@@ -108,10 +108,14 @@ human users and contributors. Do not duplicate agent instructions into it.
 - Use matching local/CI actionlint and offline pedantic zizmor, with one enforcing
   read-only plain-mode scan and no SARIF or security-event write permissions.
 - Keep Dependabot security alerts and automated security updates disabled, while
-  retaining scheduled updates and native audits. Do not add replacement alert
-  bots or repeat unchanged upstream triage. Keep auto-merge limited to verified
-  Dependabot minor/patch updates behind required checks, without duplicate
-  package filters, state queries, enablement triggers, or revocation machinery.
+  retaining scheduled updates. Do not add replacement alert bots or repeat
+  unchanged upstream triage. Keep auto-merge limited to verified Dependabot
+  minor/patch updates behind required checks, without duplicate package filters,
+  state queries, enablement triggers, or revocation machinery.
+- Run dependency advisory scans manually with `pnpm run audit`. Keep them out
+  of GitHub Actions, including scripts invoked by workflows. Registry findings
+  can block unrelated Dependabot minor and patch fixes. The manual deploy
+  command still runs the audit before Alchemy.
 - Upgrade Biome deliberately, including patches, with migration, configuration,
   diagnostics, pins, and native validation. Use all-version Dependabot ignore
   entries when configuring dependency automation so these changes remain manual.

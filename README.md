@@ -235,10 +235,11 @@ pnpm run audit
 
 `pnpm qa` runs workflow syntax and offline pedantic security scans,
 non-mutating formatting and lint checks, strict TypeScript checks, Drizzle
-migration consistency and freshness checks, coverage, and the dependency audit.
+migration consistency and freshness checks, and coverage. Run `pnpm run audit`
+separately after dependency changes to check registry advisories.
 The required `lint` check runs Biome independently with minimal setup. Required
 `ci` rejects unsuccessful workflow scanners or application checks, including
-migration history, types, audit, coverage, and the real-browser smoke tests.
+migration history, types, coverage, and the real-browser smoke tests.
 Validation artifacts are retained without SARIF uploads or write permissions.
 Validation runs on pushes to main and every pull request, including stack layers;
 there are no scheduled validation runs.
@@ -313,7 +314,6 @@ Before opening a pull request, run:
 
 ```sh
 pnpm qa
-pnpm run audit
 pnpm test:e2e
 ```
 
