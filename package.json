@@ -36,7 +36,7 @@
   "dependencies": {
     "@hono/swagger-ui": "0.6.6",
     "@hono/zod-openapi": "1.8.0",
-    "drizzle-orm": "1.0.0-rc.5",
+    "drizzle-orm": "1.0.0-rc.6",
     "hono": "4.13.16",
     "jose": "6.3.1",
     "zod": "4.6.7"
@@ -49,8 +49,8 @@
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@vitest/coverage-istanbul": "5.1.2",
-    "alchemy": "2.0.0-beta.85",
-    "drizzle-kit": "1.0.0-rc.5",
+    "alchemy": "2.0.0-beta.88",
+    "drizzle-kit": "1.0.0-rc.6",
     "effect": "4.2.3",
     "fast-check": "4.10.2",
     "miniflare": "5.20261217.1",
@@ -58,7 +58,7 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "redis": "6.4.0",
-    "@alchemy.run/cloudflare": "2.0.0-beta.85",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
     "@cloudflare/vitest-plugin": "1.13.2"
   }
 }
