@@ -49,7 +49,7 @@
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@vitest/coverage-istanbul": "5.1.2",
-    "alchemy": "2.0.0-beta.87",
+    "alchemy": "2.0.0-beta.88",
     "drizzle-kit": "1.0.0-rc.6",
     "effect": "4.2.3",
     "fast-check": "5.0.1",
@@ -58,7 +58,7 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "redis": "6.4.0",
-    "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
     "@cloudflare/vitest-plugin": "1.13.2"
   }
 }
