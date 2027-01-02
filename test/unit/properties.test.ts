@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { parseRuntimeConfig } from "../../src/core/config.ts";
@@ -21,8 +21,8 @@ const safeCharacters = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
 const alphanumericCharacters = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"];
 
 describe("bounded portable contract properties", () => {
-  it("round-trips canonical cursor state through unpadded Base64URL", () => {
-    fc.assert(
+  it("round-trips canonical cursor state through unpadded Base64URL", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^[a-z]{1,20}$/u),
         fc.stringMatching(/^[A-Za-z0-9:-]{1,40}$/u),
@@ -37,8 +37,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("rejects a generated cursor after any non-Base64URL insertion", () => {
-    fc.assert(
+  it("rejects a generated cursor after any non-Base64URL insertion", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^[A-Za-z0-9:-]{1,40}$/u),
         fc.constantFrom("!", " ", "+", "/", "%", "="),
@@ -54,8 +54,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("keeps generated item links relative and duplicate-free", () => {
-    fc.assert(
+  it("keeps generated item links relative and duplicate-free", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 100 }),
         fc.constantFrom("electronics", "tools", "accessories", "robotics", "power", "components"),
@@ -74,20 +74,20 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("preserves bounded request IDs and replaces arbitrary unsafe values", () => {
+  it("preserves bounded request IDs and replaces arbitrary unsafe values", async () => {
     const safeId = fc
       .tuple(
         fc.constantFrom(...alphanumericCharacters),
         fc.array(fc.constantFrom(...safeCharacters), { maxLength: 127 }),
       )
       .map(([first, rest]) => first + rest.join(""));
-    fc.assert(
+    await fc.assert(
       fc.property(safeId, (candidate) => {
         expect(requestId(candidate)).toBe(candidate);
       }),
       { numRuns: 150 },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.string({ maxLength: 180 }).filter((candidate) => !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/u.test(candidate)),
         (candidate) => {
@@ -98,8 +98,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("accepts positive JSON q-values and rejects an exact q=0", () => {
-    fc.assert(
+  it("accepts positive JSON q-values and rejects an exact q=0", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: 999 }), (quality) => {
         const value = `0.${String(quality).padStart(3, "0")}`;
         expect(accepts(`application/json;q=${value}`, "application/json")).toBe(true);
@@ -109,8 +109,8 @@ describe("bounded portable contract properties", () => {
     expect(accepts("application/json;q=0", "application/json")).toBe(false);
   });
 
-  it("normalizes RFC 3339 provider offsets without changing the represented instant", () => {
-    fc.assert(
+  it("normalizes RFC 3339 provider offsets without changing the represented instant", async () => {
+    await fc.assert(
       fc.property(
         fc.date({
           min: new Date("2000-01-02T00:00:00.000Z"),
@@ -133,8 +133,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("uses exact trusted HTTPS-origin equality", () => {
-    fc.assert(
+  it("uses exact trusted HTTPS-origin equality", async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[a-z0-9]{1,24}$/u), (hostLabel) => {
         const origin = `https://${hostLabel}.example`;
         expect(() =>
@@ -157,8 +157,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("rejects unsupported runtime modes instead of defaulting", () => {
-    fc.assert(
+  it("rejects unsupported runtime modes instead of defaulting", async () => {
+    await fc.assert(
       fc.property(
         fc.string({ maxLength: 32 }).filter((value) => !["none", "workers-binding"].includes(value)),
         (rateLimitMode) => {
@@ -171,8 +171,8 @@ describe("bounded portable contract properties", () => {
     );
   });
 
-  it("accepts only ASCII E.164 digits and counts names by Unicode scalar", () => {
-    fc.assert(
+  it("accepts only ASCII E.164 digits and counts names by Unicode scalar", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 9 }),
         fc.array(fc.integer({ min: 0, max: 9 }), { minLength: 6, maxLength: 13 }),

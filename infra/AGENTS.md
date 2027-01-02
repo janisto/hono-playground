@@ -7,8 +7,8 @@ another working directory is explicitly stated.
 - `infra/config.ts` is the compatibility-date source of truth. Set it to the
   newest date supported by every pinned execution path, not automatically to
   today's date or the newest date accepted by Cloudflare's hosted edge. With
-  the current lock, Alchemy's Cloudflare provider `2.0.0-beta.85` resolves
-  `@alchemy.run/cloudflare-runtime@2.0.0-beta.85` and its
+  the current lock, Alchemy's Cloudflare provider `2.0.0-beta.87` resolves
+  `@alchemy.run/cloudflare-runtime@2.0.0-beta.87` and its
   `workerd@1.20261026.1`; that local binary accepts compatibility dates only
   through `2026-11-02`, so the project date is `2026-11-02`.
 - Before changing dependencies or the date, query the accepted live registry
