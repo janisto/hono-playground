@@ -1,10 +1,13 @@
 autoInstallPeers: false
-nodeVersion: 26.13.0
+nodeVersion: 26.15.1
 engineStrict: true
 strictDepBuilds: true
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
 minimumReleaseAgeIgnoreMissingTime: false
+minimumReleaseAgeExclude:
+  - hono@5.0.8
+  - jose@6.3.2
 trustLockfile: false
 blockExoticSubdeps: true
 allowBuilds:
@@ -13,28 +16,3 @@ allowBuilds:
   msgpackr-extract: false
   sharp: false
   workerd: true
-# Reviewed together for the current Alchemy and Cloudflare runtime upgrade.
-minimumReleaseAgeExclude:
-  - alchemy@2.0.0-beta.85
-  - "@alchemy.run/acme@2.0.0-beta.85"
-  - "@alchemy.run/cloudflare@2.0.0-beta.85"
-  - "@alchemy.run/cloudflare-runtime@2.0.0-beta.85"
-  - "@alchemy.run/docker@2.0.0-beta.85"
-  - "@alchemy.run/node-utils@2.0.0-beta.85"
-  - "@alchemy.run/sql@2.0.0-beta.85"
-  - "@cloudflare/vitest-plugin@1.5.1"
-  - "@cloudflare/workers-types@5.20261103.1"
-  - miniflare@5.20261103.0-beta
-  - workerd@1.20261103.1
-  - "@cloudflare/workerd-linux-64@1.20261103.1"
-  - "@cloudflare/workerd-darwin-64@1.20261103.1"
-  - "@cloudflare/workerd-windows-64@1.20261103.1"
-  - "@cloudflare/workerd-linux-arm64@1.20261103.1"
-  - "@cloudflare/workerd-darwin-arm64@1.20261103.1"
-  - "@distilled.cloud/acme@1.0.0-rc.18"
-  - "@distilled.cloud/aws4signer@1.0.0-rc.18"
-  - "@distilled.cloud/aws@1.0.0-rc.18"
-  - "@distilled.cloud/cloudflare@1.0.0-rc.18"
-  - "@distilled.cloud/core@1.0.0-rc.18"
-  - "@distilled.cloud/iceberg@1.0.0-rc.18"
-  - wrangler@4.157.0

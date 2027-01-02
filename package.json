@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "26",
     "pnpm": ">=12 <13"
@@ -31,34 +31,34 @@
     "db:check": "drizzle-kit check && drizzle_status=\"$(drizzle-kit generate --explain --output=json)\" && printf '%s\\n' \"$drizzle_status\" && test \"$drizzle_status\" = '{\"status\":\"no_changes\",\"dialect\":\"sqlite\"}'",
     "test:e2e": "playwright test",
     "qa": "pnpm workflow:check && pnpm check && pnpm typecheck && pnpm db:check && pnpm coverage",
-    "workflow:check": "actionlint && uvx --from zizmor==1.32.0 zizmor --offline --persona=pedantic ."
+    "workflow:check": "actionlint && uvx --from zizmor==1.34.0 zizmor --offline --persona=pedantic ."
   },
   "dependencies": {
     "@hono/swagger-ui": "0.6.6",
     "@hono/zod-openapi": "1.8.0",
-    "drizzle-orm": "1.0.0-rc.5",
-    "hono": "4.13.16",
-    "jose": "6.3.1",
+    "drizzle-orm": "1.0.0-rc.6",
+    "hono": "5.0.8",
+    "jose": "6.3.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@biomejs/biome": "2.6.12",
     "@cloudflare/workers-types": "5.20261229.1",
     "@effect/platform-node": "4.2.3",
     "@effect/platform-node-shared": "4.2.3",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@vitest/coverage-istanbul": "5.1.2",
-    "alchemy": "2.0.0-beta.85",
-    "drizzle-kit": "1.0.0-rc.5",
+    "alchemy": "2.0.0-beta.87",
+    "drizzle-kit": "1.0.0-rc.6",
     "effect": "4.2.3",
-    "fast-check": "4.10.2",
+    "fast-check": "5.0.1",
     "miniflare": "5.20261217.1",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "redis": "6.4.0",
-    "@alchemy.run/cloudflare": "2.0.0-beta.85",
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
     "@cloudflare/vitest-plugin": "1.13.2"
   }
 }

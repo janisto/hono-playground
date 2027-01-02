@@ -9,12 +9,12 @@ Hosted documentation:
 
 ## Stack
 
-- Hono `4.13.16` routes requests and generates OpenAPI 3.1.
-- Alchemy `2.0.0-beta.85` owns Worker development, infrastructure, bindings,
+- Hono `5.0.8` routes requests and generates OpenAPI 3.1.
+- Alchemy `2.0.0-beta.87` owns Worker development, infrastructure, bindings,
   secrets, state, and deployment.
-- Drizzle ORM and Drizzle Kit `1.0.0-rc.5` own database access and migration
+- Drizzle ORM and Drizzle Kit `1.0.0-rc.6` own database access and migration
   generation.
-- Effect `4.1.2` is limited to the Alchemy program.
+- Effect `4.2.3` is limited to the Alchemy program.
 - Cloudflare D1 persists profiles; Cloudflare Access authenticates profile
   owners.
 
@@ -95,19 +95,19 @@ Application and JSON:API fields use `camelCase`, such as `createdAt` and
 See [AGENTS.md](AGENTS.md) for the complete repository contract.
 
 Swagger UI is provided by the official Hono middleware and loads the exact
-`swagger-ui-dist@5.34.1` assets from jsDelivr. That avoids a generated asset
+`swagger-ui-dist@5.36.0` assets from jsDelivr. That avoids a generated asset
 pipeline, but makes the documentation UI depend on that CDN. The OpenAPI JSON
 endpoint itself has no CDN dependency, and “Try it out” plus the online
 validator are disabled.
 
 ## Setup
 
-Use Node.js 26.13.0 (the latest LTS line) and pnpm 12.16.1, pinned in
+Use Node.js 26.15.1 (the latest LTS line) and pnpm 12.31.0, pinned in
 `.node-version` and `package.json`. Node.js 26 does not bundle Corepack:
 
 ```sh
 fnm use --install-if-missing
-npm install --global corepack@0.36.0
+npm install --global corepack@0.37.0
 corepack enable
 pnpm install --frozen-lockfile
 cp .env.example .env.dev
@@ -125,7 +125,7 @@ Install [just](https://just.systems/man/en/packages.html) for thin repository
 command aliases such as `just dev`. Local workflow checks also require
 [actionlint 1.7.12](https://github.com/rhysd/actionlint) and
 [uv](https://docs.astral.sh/uv/getting-started/installation/); the quality gate
-runs exactly zizmor 1.32.0 through `uvx`.
+runs exactly zizmor 1.34.0 through `uvx`.
 
 Populate each stage environment file with its own three Cloudflare rate-limit
 namespace IDs, exact Access team domain and audience, and two distinct HMAC
@@ -179,7 +179,7 @@ bindings are real, stage-isolated Cloudflare resources. Development therefore
 requires Cloudflare authentication, can create remote state, and does not
 delete that state when the watcher stops. The source pins compatibility date
 `2026-11-02`, the newest date accepted by the local workerd nested under
-Alchemy `2.0.0-beta.85`; the hosted edge supports newer dates, but selecting
+Alchemy `2.0.0-beta.87`; the hosted edge supports newer dates, but selecting
 one would break this development command. Use the Vitest and Playwright suites
 for secretless local validation. Infrastructure accepts only `prod`,
 `staging`, and Alchemy's personal `dev_<name>` stages; a typo or pull-request
@@ -251,23 +251,27 @@ and fetch the OpenAPI 3.1 document without page, console, request, or HTTP
 failures. The fixture uses the same Worker compatibility date as deployment and
 also exercises JSON:API profile negotiation, catalog GET/HEAD metadata, and
 byte-for-byte guide content through real HTTP, including ignored GET bodies.
-The supported Cloudflare Vitest plugin brings Wrangler transitively, but
-Wrangler is not a direct dependency or an application development/deployment
-surface. Vitest 5 and the plugin share the current Miniflare 5 runtime.
+The Cloudflare Vitest plugin and the Playwright fixture use the same
+Miniflare 5 release. Alchemy owns development and deployment.
 
 Dependabot checks versions quarterly. Biome is excluded at every version:
 its upgrades are reviewed with configuration and diagnostic changes. Stable
 Effect packages use the ordinary update groups; Alchemy core/provider and
-Drizzle ORM/Kit stay grouped as coupled prerelease tracks. The default one-day
-release quarantine remains, with explicit version exceptions for this reviewed
-runtime upgrade.
+Drizzle ORM/Kit stay grouped as coupled prerelease tracks.
+`pnpm-workspace.yaml` defines the one-day release quarantine and any
+exact-version exceptions.
 
-Alchemy 2, Drizzle 1, and the required Miniflare 5 runtime currently have no
-stable release on their selected tracks. Other direct packages use stable
-releases. Alchemy's development runtime depends on `capnp-es@0.0.16`, whose
-TypeScript peer range still lists only versions 5/6; pnpm therefore reports a
-peer warning with this repository's TypeScript 7 baseline. No dependency
-override is applied.
+Alchemy 2 and Drizzle 1 use their prerelease tracks. Alchemy beta.87
+is the current compatible pin with Effect 4.2. Beta.88 requires Effect 4.2
+while pinning Distilled clients that require Effect 4.1. Alchemy's development
+runtime uses `capnp-es@0.0.16`, which declares a TypeScript 5/6 peer range and
+produces a warning with TypeScript 7. Its Cloudflare preset requires
+`unenv@2.0.0-rc.24`; keep the pairing when refreshing the lockfile.
+
+The full dependency audit currently reports high-severity advisories in
+`ws@8.23.1`, pinned by Miniflare for local Worker testing. Manual deployment
+runs that audit before Alchemy. The production-only audit excludes the test
+runtime.
 
 ## Plan and deploy
 

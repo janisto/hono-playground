@@ -1,12 +1,12 @@
-export const SWAGGER_UI_VERSION = "5.34.1";
+export const SWAGGER_UI_VERSION = "5.36.0";
 
 const SWAGGER_UI_CDN_BASE = `https://cdn.jsdelivr.net/npm/swagger-ui-dist@${SWAGGER_UI_VERSION}`;
 const SWAGGER_UI_STYLESHEET_URL = `${SWAGGER_UI_CDN_BASE}/swagger-ui.css`;
 const SWAGGER_UI_BUNDLE_URL = `${SWAGGER_UI_CDN_BASE}/swagger-ui-bundle.js`;
 
 export const SWAGGER_UI_STYLESHEET_INTEGRITY =
-  "sha384-4c3vsE5f+trhFyHrFrLM1fFGUn531NIaC7dcqEWIJdoRQJ5CkJbSuSCwXLpaS1KF";
-export const SWAGGER_UI_BUNDLE_INTEGRITY = "sha384-XFYN47VzPiDY6qPtxYKg0nqUeW/upo20xf1j2SUE7gT/i35FJB4cuS/71Iegzk8Z";
+  "sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc";
+export const SWAGGER_UI_BUNDLE_INTEGRITY = "sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+";
 
 export const SWAGGER_UI_BOOTSTRAP = `window.onload = () => {
   window.ui = SwaggerUIBundle({
