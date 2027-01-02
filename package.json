@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "alchemy dev",
     "infra:plan": "pnpm db:check && alchemy plan",
-    "infra:deploy": "pnpm qa && alchemy deploy",
+    "infra:deploy": "pnpm qa && pnpm run audit && alchemy deploy",
     "infra:logs": "alchemy logs",
     "infra:tail": "alchemy tail",
     "check": "biome check .",
@@ -30,7 +30,7 @@
     "db:generate": "drizzle-kit generate --name",
     "db:check": "drizzle-kit check && drizzle_status=\"$(drizzle-kit generate --explain --output=json)\" && printf '%s\\n' \"$drizzle_status\" && test \"$drizzle_status\" = '{\"status\":\"no_changes\",\"dialect\":\"sqlite\"}'",
     "test:e2e": "playwright test",
-    "qa": "pnpm workflow:check && pnpm check && pnpm typecheck && pnpm db:check && pnpm coverage && pnpm run audit",
+    "qa": "pnpm workflow:check && pnpm check && pnpm typecheck && pnpm db:check && pnpm coverage",
     "workflow:check": "actionlint && uvx --from zizmor==1.32.0 zizmor --offline --persona=pedantic ."
   },
   "dependencies": {
